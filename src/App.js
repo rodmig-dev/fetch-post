@@ -1,25 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+export default function App() {
+  //Criar a função assincrona para adicionar usuário
+
+  const addUser = async () => {
+    try {
+      const response = await fetch("http://localhost:3000/users", {
+        method: "POST", // Metodo PPOS para inserção
+        headers: { "Content-Type": "application/json" }, //corpo Jason
+        body: JSON.stringify({ name: "Rodolfo", email: "rodolfo@gmail.com" }),
+      });
+
+      const data = await response.json(); //receber o usuário com id
+      console.log("Usuário criado:", data);
+    } catch (error) {
+      console.error("Erro ao adicionar!");
+    }
+  };
+  return <button onClick={addUser}>Inserir</button>;
 }
-
-export default App;
